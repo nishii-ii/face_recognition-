@@ -57,21 +57,3 @@ face_project/
    Recognized faces are boxed in green with their name. Unrecognized faces are labeled "Unknown".
 
 4. **Quit** — press `q` while the webcam window is focused.
-
-## Configuration
-
-These are set near the top of `face.py`:
-
-| Setting        | Default | Meaning                                                        |
-|----------------|---------|------------------------------------------------------------------|
-| `TOLERANCE`    | `0.6`   | Match strictness. Lower = stricter (fewer false matches).       |
-| `FRAME_RESIZE` | `0.25`  | Shrinks each frame before processing, for speed.                 |
-| `MODEL`        | `"hog"` | Face detection model. `"hog"` = CPU (fast), `"cnn"` = GPU (accurate, slower). |
-
-## Troubleshooting
-
-- **`ModuleNotFoundError: No module named 'face_recognition'`** — the package isn't installed in the Python environment you're running. Re-run the install command above, and confirm with `python -c "import face_recognition; print('OK')"`.
-- **`AttributeError: module 'numpy' has no attribute 'math'`** — caused by NumPy 1.25+. Fix with `pip install "numpy<2.0"`.
-- **`FileNotFoundError: known_faces`** — happens if you run the script from a different folder than where it's saved. This script locates `known_faces` relative to its own file path, so this shouldn't happen — make sure you're running the exact `face.py` from this project.
-- **Webcam won't open** — check no other app (Zoom, Teams, etc.) is using the camera, and that camera permissions are enabled for Python/terminal in Windows Settings.
-- **No face detected in a photo** — use a clearer, front-facing, well-lit photo with only one face in frame.
